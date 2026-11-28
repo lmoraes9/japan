@@ -53,6 +53,18 @@ export const CHECKLIST: ChecklistItem[] = [
     subtitle: '**Sano Miso** (Kameido, dia 3 de manhã, ~70 tipos) · **Maboroshi no Miso** do Yamauchi Honten no Ginza Kumamotokan (dia 2, ligar antes: 03-3572-1147) · em Kyoto: Kuradai Miso (Rokkaku, 15 min do hotel, fecha qui) e o branco (Saikyō) do Honda Miso, no depachika do Takashimaya de Shijō-Kawaramachi, a 10 min do hotel · **lacrado e com rótulo**, por causa da alfândega',
   },
   {
+    id: 'nori',
+    group: 'compras',
+    title: 'Nori para levar',
+    subtitle: 'Qualquer supermercado (seção de secos: 乾物) ou Don Quijote · procurem **焼のり 全形** (yaki-nori, folha inteira tostada), pacote de 10 folhas ~¥300–700 · **訳あり (wake-ari)** = folhas com defeito de corte, mais baratas e iguais no sabor · 味付けのり é o temperado, de lanche · é leve e vem lacrado: passa fácil na alfândega',
+  },
+  {
+    id: 'cha',
+    group: 'compras',
+    title: 'Chá (matcha, sencha, hōjicha)',
+    subtitle: '**Ippodo** em Kyoto (Teramachi-Nijō, 15 min do hotel) ou em Tóquio (Marunouchi, dia 2/12 às 18:15) · plano B: **Jugetsudo**, Kabuki-za Tower 5F · latas e pacotes **lacrados**',
+  },
+  {
     id: 'royce',
     group: 'compras',
     title: "Royce' Nama Chocolate (duty free da volta)",
