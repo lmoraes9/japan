@@ -194,10 +194,7 @@ export const KYOTO: MapaEstacoes = {
     { id: 'p-d30-todaiji', nome: 'Tōdai-ji', estacaoId: 'kintetsu-nara', dx: 30, dy: -44, stopId: 'd30-todaiji' },
     { id: 'p-d30-nigatsudo', nome: 'Nigatsu-dō', estacaoId: 'kintetsu-nara', dx: 92, dy: -44, stopId: 'd30-nigatsudo' },
     { id: 'p-d30-kasuga-taisha', nome: 'Kasuga Taisha', estacaoId: 'kintetsu-nara', dx: 110, dy: -14, stopId: 'd30-kasuga-taisha' },
-    { id: 'p-d30-isuien', nome: 'Isui-en', estacaoId: 'kintetsu-nara', dx: 56, dy: -20, stopId: 'd30-isuien' },
     { id: 'p-d30-almoco', nome: 'Almoço · Nakatanidō', estacaoId: 'kintetsu-nara', dx: 30, dy: 36, stopId: 'd30-almoco' },
-    { id: 'p-d30-kofukuji', nome: 'Kōfuku-ji', estacaoId: 'kintetsu-nara', dx: -48, dy: 0, stopId: 'd30-kofukuji', lado: 'l' },
-    { id: 'p-d30-naramachi', nome: 'Naramachi', estacaoId: 'kintetsu-nara', dx: -40, dy: 34, stopId: 'd30-naramachi', lado: 'l' },
     // 1 dez
     { id: 'p-d01-tofukuji', nome: 'Tōfuku-ji', estacaoId: 'tofukuji', dx: -44, dy: 18, stopId: 'd01-tofukuji', lado: 'l' },
     { id: 'p-d01-sanjusangendo', nome: 'Sanjūsangen-dō', estacaoId: 'sanjusangendo-mae', dx: 36, dy: 30, stopId: 'd01-sanjusangendo' },
