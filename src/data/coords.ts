@@ -75,6 +75,7 @@ export const COORDS: Record<string, { lat: number; lng: number }> = {
   'd28-filosofo': { lat: 35.0192, lng: 135.7955 },
   'd28-nanzenji': { lat: 35.0116, lng: 135.7943 },
   'd02-ippodo': { lat: 35.6774, lng: 139.7614 },
+  'd30-volta': { lat: 34.6845, lng: 135.8274 },
   'd01-kiyomizu': { lat: 34.9949, lng: 135.785 },
   'd01-ladeiras': { lat: 34.9985, lng: 135.7795 },
   'd01-malas': { lat: 35.0072, lng: 135.7689 },
@@ -90,9 +91,6 @@ export const COORDS: Record<string, { lat: number; lng: number }> = {
   'd30-todaiji': { lat: 34.689, lng: 135.8398 },
   'd30-nigatsudo': { lat: 34.6893, lng: 135.8443 },
   'd30-kasuga-taisha': { lat: 34.6813, lng: 135.8484 },
-  'd30-isuien': { lat: 34.6855, lng: 135.8379 },
-  'd30-kofukuji': { lat: 34.683, lng: 135.8318 },
-  'd30-naramachi': { lat: 34.6788, lng: 135.8306 },
   'd01-tofukuji': { lat: 34.9764, lng: 135.774 },
   'd01-sanjusangendo': { lat: 34.988, lng: 135.7715 },
   'd01-checkin-compras': { lat: 35.6719, lng: 139.7677 }, // Sotetsu Fresa Inn Ginza 3-chōme

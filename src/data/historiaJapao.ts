@@ -119,7 +119,6 @@ export const JAPAN_CHAPTERS: LongChapter[] = [
       { label: 'Tōdai-ji e o Grande Buda', href: '/mais/historia/d30-todaiji' },
       { label: 'Kasuga Taisha, o santuário dos Fujiwara', href: '/mais/historia/d30-kasuga-taisha' },
       { label: 'Shitennō-ji, em Osaka, o templo mais antigo do país', href: '/roteiro/d2026-11-26#d26-shitennoji' },
-      { label: 'Kōfuku-ji e o pagode de Nara', href: '/roteiro/d2026-11-30#d30-kofukuji' },
       { label: 'O mapa de Nara em 3D', href: '/3d/nara' },
     ],
   },

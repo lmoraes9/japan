@@ -802,14 +802,11 @@ export const LEGS: Record<string, Leg[]> = {
   'd30-nigatsudo': [walk(22, 'para o sul, plano: Hokke-dō, Tamukeyama Hachiman-gū, o pé do monte Wakakusa, a casa de chá Mizuya e a entrada norte do Kasuga (北参道)')],
   'd30-kasuga-taisha': [
     walk(3, 'o ponto final do ônibus fica a poucos minutos do portão — sigam a placa バスのりば'),
-    { mode: 'bus', line: 'Nara Kōtsū 77 ou 97', board: 'Kasuga Taisha Honden (春日大社本殿)', direction: 'Kintetsu Nara · JR Nara', alight: 'Himuro-jinja · Kokuritsu-hakubutsukan (氷室神社・国立博物館)', minutes: 6, cost: '¥250 · Suica/ICOCA', note: 'passa ~3 vezes por hora e o horário da volta está afixado no ponto. Em vez dos 2 km de volta a pé, são 6 min sentados' },
-    walk(3, 'para o norte, atravessando a avenida: o portão do Isui-en fica atrás do santuário Himuro'),
+    { mode: 'bus', line: 'Nara Kōtsū 77 ou 97', board: 'Kasuga Taisha Honden (春日大社本殿)', direction: 'Kintetsu Nara · JR Nara', alight: 'Kintetsu Nara (近鉄奈良駅)', minutes: 6, cost: '¥250 · Suica/ICOCA', note: 'passa ~3 vezes por hora e o horário da volta está afixado no ponto. Em vez dos 2 km de volta a pé, são 6 min sentados' },
+    walk(3, 'o Nakatanidō e a galeria Higashimuki ficam ao lado da estação, para o almoço'),
   ],
-  'd30-isuien': [walk(10, 'para o oeste pela Noborioji até a galeria Higashimuki, ao lado da estação: o Nakatanidō fica na esquina da Sanjō-dōri')],
-  'd30-almoco': [walk(5, 'subindo a rua para o leste: o Kōfuku-ji é o pátio aberto à direita, antes do parque')],
-  'd30-kofukuji': [walk(8, 'descendo até o lago Sarusawa e continuando para o sul: Naramachi são as ruas de casas antigas atrás do lago')],
-  'd30-naramachi': [
-    walk(10, 'para o norte, de volta pelo lago Sarusawa e pela galeria Higashimuki até a estação Kintetsu-Nara, na praça do Gyōki'),
+  'd30-almoco': [
+    walk(3, 'de volta à estação Kintetsu-Nara, na praça do Gyōki'),
     {
       mode: 'train', line: 'Kintetsu (特急 ou 急行)', board: 'Kintetsu-Nara', boardPoint: '近鉄奈良駅',
       direction: '京都 Kyoto', alight: 'Kyoto (final)', alightPoint: '近鉄京都駅', minutes: 40, cost: '¥1.280 reservado · ¥760 no expresso comum',

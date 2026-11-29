@@ -149,24 +149,10 @@ export const PONTOS: Record<string, PontoDetalhe[]> = {
     { name: "Fujinami-no-ya", jp: "藤浪之屋", query: "春日大社 藤浪之屋", note: "O corredor escuro com as lanternas acesas e espelhos." },
     { name: "O santuário principal", jp: "本殿", query: "春日大社 本殿", note: "Reconstruído idêntico a cada vinte anos, há mais de mil anos." },
   ],
-  "d30-isuien": [
-    { name: "Jardim da frente", jp: "前園", query: "依水園 前園", note: "A parte mais antiga, do período Edo." },
-    { name: "Jardim dos fundos e a vista do Nandaimon", jp: "後園", query: "依水園 後園", note: "O jardim Meiji que usa o portão do Tōdai-ji e o Wakakusa como fundo." },
-    { name: "Casa de chá Hyōshin-tei", jp: "氷心亭", query: "依水園 氷心亭", note: "Matcha com vista do jardim." },
-  ],
   "d30-almoco": [
     { name: "Azekuraya", jp: "あぜくらや", query: "あぜくらや 東大寺", note: "Dentro do parque, entre o Nigatsu-dō e o Daibutsuden." },
     { name: "Tengyokudō", jp: "吉野本葛 天極堂 奈良本店", query: "天極堂 奈良本店", note: "Kuzu-udon e kuzu-kiri. Fecha às terças." },
     { name: "Nakatanidō", jp: "中谷堂", query: "中谷堂 奈良 三条通", note: "O mochi batido na rua, várias vezes por hora." },
-  ],
-  "d30-kofukuji": [
-    { name: "Pagode de cinco andares", jp: "五重塔", query: "興福寺 五重塔", note: "De 1426, hoje coberto pelos andaimes da restauração." },
-    { name: "Salão dos Tesouros e o Ashura", jp: "国宝館 · 阿修羅像", query: "興福寺 国宝館", note: "A estátua de 734 com os três rostos. Vale o ingresso." },
-  ],
-  "d30-naramachi": [
-    { name: "Lago Sarusawa", jp: "猿沢池", query: "猿沢池", note: "A porta de entrada, ao sul do Kōfuku-ji." },
-    { name: "Kōshin-dō", jp: "庚申堂", query: "ならまち 庚申堂", note: "Os macaquinhos vermelhos migawari-zaru pendurados aos montes." },
-    { name: "Naramachi Kōshi-no-Ie", jp: "ならまち格子の家", query: "ならまち格子の家", note: "Uma machiya estreita e funda aberta por dentro, grátis." },
   ],
   "d01-sanjusangendo": [
     { name: "As 1.001 Kannon", jp: "千体千手観音立像", query: "三十三間堂 千体千手観音立像", note: "Os 120 m de fileiras douradas. Procurem um rosto conhecido." },
