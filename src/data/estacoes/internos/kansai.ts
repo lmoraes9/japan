@@ -22,7 +22,7 @@ export const INTERNOS_KANSAI: Interno[] = [
       { id: 'fora', nome: 'Fora', y: 436, h: 80 },
     ],
     areas: [
-      { id: 'shk', nome: 'Plat. 11–14 · Shinkansen → Tóquio', x: 34, y: 46, w: 270, h: 32, tipo: 'plataforma', cor: '#1E50A2', nota: 'Dia 1, o Nozomi das 13:20. As catracas do Shinkansen ficam do lado **Hachijō (sul)**. Fuji do lado esquerdo neste sentido.' },
+      { id: 'shk', nome: 'Plat. 11–14 · Shinkansen → Tóquio', x: 34, y: 46, w: 270, h: 32, tipo: 'plataforma', cor: '#1E50A2', nota: 'Dia 1, um Nozomi das 10:40–11:00. As catracas do Shinkansen ficam do lado **Hachijō (sul)**. Fuji do lado esquerdo neste sentido.' },
       { id: 'kintetsu', nome: 'Kintetsu · plat. 1–4 (2º andar, lado Hachijō)', x: 320, y: 46, w: 250, h: 32, tipo: 'plataforma', cor: '#D35400', nota: '**Não é no térreo**: a Kintetsu é elevada, logo ao lado do Shinkansen. Catraca única, e as máquinas de assento reservado ficam bem ao lado dela. Dia 30, para Nara.' },
       { id: 'livre', nome: 'Passagem livre Karasuma ⇄ Hachijō (2º andar)', x: 34, y: 150, w: 536, h: 34, tipo: 'passagem', nota: 'Fora das catracas. É o caminho normal entre os dois lados da estação — uns 7 a 9 minutos de ponta a ponta com o metrô no meio. Há armários aqui, abertos 24h.' },
       { id: 'sagano', nome: 'Plat. 31–34 · JR Sagano → Arashiyama', x: 34, y: 240, w: 250, h: 30, tipo: 'plataforma', cor: '#8E44AD', nota: 'Na ponta oeste da estação, longe de tudo. O roteiro não usa mais: para Arashiyama vocês vão pela Hankyu, que sai perto do hotel.' },
@@ -57,12 +57,12 @@ export const INTERNOS_KANSAI: Interno[] = [
       },
       {
         dayId: 'd2026-12-01',
-        titulo: 'Dia 1 · almoço, o Black Thunder de Kyoto, e o Shinkansen',
+        titulo: 'Dia 1 · ekiben, o Black Thunder de Kyoto, e o Shinkansen',
         areas: ['hachijo', 'asty', 'shk', 'ramen'],
         passos: [
           'De táxi, peçam o lado **Hachijō (八条口)** — é o do Shinkansen, e poupa atravessar a estação com malas.',
-          'O **Asty Road** começa ao sair, fora das catracas: ali estão a filial do Sushi no Musashi e as lojas de omiyage com o **Kyoto Black Thunder**.',
-          'Se preferirem ramen, o Ramen Kōji fica no 10º andar do outro lado, o Karasuma — some 10 minutos.',
+          'O **Asty Road** começa ao sair, fora das catracas: ali estão as lojas de omiyage com o **Kyoto Black Thunder** e as máquinas de bilhete do Shinkansen.',
+          'O ekiben: Isetan B1, do outro lado (Karasuma), ou as lojas de ekiben de dentro da catraca do Shinkansen, que poupam a travessia.',
           'Catracas do Shinkansen e **plataformas 11 a 14**. Fuji pelo lado esquerdo, uns 40 minutos antes de chegar.',
         ],
       },

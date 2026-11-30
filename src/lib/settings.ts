@@ -66,5 +66,9 @@ export function jpyToBrl(
 export const fmtJpy = (v: number) =>
   '¥' + Math.round(v).toLocaleString('pt-BR');
 
+/** quantos ienes vale R$ 1, com uma casa: "¥28,7" */
+export const fmtIenesPorReal = (rate: number) =>
+  '¥' + (1 / rate).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 export const fmtBrl = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

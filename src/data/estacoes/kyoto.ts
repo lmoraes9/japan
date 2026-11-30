@@ -196,9 +196,9 @@ export const KYOTO: MapaEstacoes = {
     { id: 'p-d30-kasuga-taisha', nome: 'Kasuga Taisha', estacaoId: 'kintetsu-nara', dx: 110, dy: -14, stopId: 'd30-kasuga-taisha' },
     { id: 'p-d30-almoco', nome: 'Almoço · Nakatanidō', estacaoId: 'kintetsu-nara', dx: 30, dy: 36, stopId: 'd30-almoco' },
     // 1 dez
-    { id: 'p-d01-tofukuji', nome: 'Tōfuku-ji', estacaoId: 'tofukuji', dx: -44, dy: 18, stopId: 'd01-tofukuji', lado: 'l' },
-    { id: 'p-d01-sanjusangendo', nome: 'Sanjūsangen-dō', estacaoId: 'sanjusangendo-mae', dx: 36, dy: 30, stopId: 'd01-sanjusangendo' },
-    { id: 'p-d01-almoco', nome: 'Almoço + Black Thunder', estacaoId: 'kyoto', dx: -46, dy: 30, stopId: 'd01-almoco', lado: 'l' },
+    { id: 'p-d01-kiyomizu', nome: 'Kiyomizu-dera', estacaoId: 'kiyomizu-michi', dx: 40, dy: -24, stopId: 'd01-kiyomizu' },
+    { id: 'p-d01-almoco', nome: 'Ekiben + Black Thunder', estacaoId: 'kyoto', dx: -46, dy: 30, stopId: 'd01-almoco', lado: 'l' },
     { id: 'p-d01-shinkansen', nome: 'Shinkansen → Tóquio', estacaoId: 'kyoto', dx: -30, dy: -48, stopId: 'd01-shinkansen', lado: 'l' },
   ],
 };
+

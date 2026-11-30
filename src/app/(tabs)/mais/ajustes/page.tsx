@@ -5,7 +5,7 @@ import { RefreshCw } from 'lucide-react';
 import { SubpageHeader } from '@/components/SubpageHeader';
 import { BaixarOffline } from '@/components/BaixarOffline';
 import { SyncBadge } from '@/components/SyncBadge';
-import { useSettings, effectiveRate, fmtBrl } from '@/lib/settings';
+import { useSettings, effectiveRate, fmtBrl, fmtIenesPorReal } from '@/lib/settings';
 import { useSyncStore } from '@/lib/store';
 import { flush } from '@/lib/sync';
 import { refreshRate } from '@/lib/rate';
@@ -97,6 +97,9 @@ export default function AjustesPage() {
           <span className="text-muted">
             ({source === 'manual' ? 'manual' : source === 'api' ? `automática, ${settings.cachedRate?.date}` : 'aproximada'})
           </span>
+        </p>
+        <p className="text-[13px] mb-2">
+          <strong>R$ 1 = {fmtIenesPorReal(rate)}</strong>
         </p>
         <div className="flex gap-2 items-center">
           <input

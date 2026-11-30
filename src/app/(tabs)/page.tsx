@@ -21,7 +21,7 @@ import { Rich } from '@/components/Rich';
 import { SyncBadge } from '@/components/SyncBadge';
 import { useSyncStore, activeExpenses } from '@/lib/store';
 import { useChecklistFeito } from '@/lib/reservas';
-import { useSettings, effectiveRate, fmtBrl, fmtJpy } from '@/lib/settings';
+import { useSettings, effectiveRate, fmtBrl, fmtJpy, fmtIenesPorReal } from '@/lib/settings';
 import { DayConditions } from '@/components/DayConditions';
 import { Janelas } from '@/components/Janelas';
 import { ProximaParada } from '@/components/ProximaParada';
@@ -98,6 +98,9 @@ function RateWidget() {
         </p>
         <p className="font-mono text-[15px] font-semibold">
           ¥1.000 = {fmtBrl(rate * 1000)}
+        </p>
+        <p className="font-mono text-[13px] text-muted">
+          R$ 1 = {fmtIenesPorReal(rate)}
         </p>
       </div>
       {settings.cachedRate && source === 'api' && (

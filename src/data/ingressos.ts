@@ -60,7 +60,7 @@ export const INGRESSOS: Ingresso[] = [
     jp: 'のぞみ',
     status: 'na-hora',
     date: '2026-12-01',
-    action: 'Não precisa reservar agora. 1/12 é terça comum: o Nozomi tem carros sem reserva e o balcão vende até minutos antes. Reservem só se fizerem questão do lado do Fuji (assentos **D ou E**; o E é a janela), e aí o Nozomi das 13:20.',
+    action: 'Não precisa reservar agora. 1/12 é terça comum: o Nozomi tem carros sem reserva e o balcão vende até minutos antes. Reservem só se fizerem questão do lado do Fuji (assentos **D ou E**; o E é a janela), e aí um Nozomi das 10:40–11:00.',
     when: 'Na hora, no balcão ou no Smart EX. Se reservarem antes, a troca de horário é grátis até poucos minutos antes da partida',
     where: 'SmartEX',
     url: 'https://smart-ex.jp/en/',
@@ -289,16 +289,6 @@ export const INGRESSOS: Ingresso[] = [
   },
 
   // ── Kyoto e Nara ──
-  {
-    id: 'tofukuji',
-    title: 'Tōfuku-ji no pico de novembro',
-    jp: '東福寺',
-    status: 'chegar-cedo',
-    date: '2026-12-01',
-    action: 'A visita de dia não exige reserva: ingresso na porta (¥1.000 pela ponte + ¥500 pelos jardins, sem combinado no pico). Só a visita noturna especial (17:30–19:30) é por reserva via JR Tōkai. Cheguem às 8:00 para a abertura das 8:30.',
-    note: 'No pico o templo proíbe fotos sobre as pontes e a fila para a Tsūten-kyō passa de 1h depois das 10h.',
-    stopId: 'd01-tofukuji',
-  },
   {
     id: 'kyoto-templos',
     title: 'Kiyomizu, Kōdai-ji, Ginkaku-ji, Nanzen-ji, Eikan-dō, Kinkaku-ji, Ryōan-ji, Tenryū-ji, Sanjūsangen-dō',

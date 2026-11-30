@@ -156,8 +156,8 @@ export const PLANO_CHUVA: Record<string, PlanoChuva> = {
   },
   'd2026-12-01': {
     impacto: 'medio',
-    resumo: 'Previsão da véspera: seco em Kyoto (10–20%) e no máximo 30–40% em Tóquio à noite. Se mudar: Sanjūsangen-dō e a estação são fechados; Kiyomizu, Tōfuku-ji e o Rikugien noturno são ao ar livre.',
-    mantem: 'Sanjūsangen-dō (todo por dentro), almoço, Shinkansen e o Gashapon.',
+    resumo: 'Previsão da véspera: seco em Kyoto (10–20%) e no máximo 30–40% em Tóquio à noite. Se mudar: Kiyomizu e o Rikugien noturno são ao ar livre; a estação, o trem e as compras, não.',
+    mantem: 'Kiyomizu (o palco é coberto), Shinkansen, compras em Ginza e o Gashapon.',
     trocas: [
       { sai: 'Rikugien iluminado à noite (18:30)', entra: 'o ingresso já está comprado (Asoview MGSCRPR3CGT1) e vale só para 1/12: com chuva fraca, vão de guarda-chuva, que a iluminação no lago molhado continua bonita. Com chuva forte, o Gashapon de Ikebukuro, que já é a parada seguinte, vira o plano da noite' },
     ],
