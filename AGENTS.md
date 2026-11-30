@@ -24,7 +24,8 @@ Deploy na Vercel a partir de `main`; branches geram preview URL.
 
 ## Sessões na nuvem (claude.ai/code)
 
-O PC não precisa estar ligado. Nesse fluxo trabalhe sempre em branch e abra PR
-(`main` é a produção) — o preview da Vercel é onde se confere o resultado no celular.
+O PC não precisa estar ligado. Nesse fluxo trabalhe em branch, abra PR e **faça o merge
+na `main` (squash) sem perguntar**, assim que `npm run build` e `npx tsc --noEmit` passarem:
+`main` é a produção e o usuário quer tudo em prod na hora, sem ter de pedir.
 Não há como rodar o app com mapa/sync no sandbox: valide com `npm run build` e
 `npx tsc --noEmit`, e deixe a verificação visual para o preview.
