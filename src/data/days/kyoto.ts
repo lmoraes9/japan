@@ -726,6 +726,11 @@ export const kyotoDays: Day[] = [
     chips: ['momiji', 'história', 'shinkansen'],
     notes: [
       {
+        label: 'Previsão: dia seco nas duas cidades',
+        tone: 'ok',
+        text: '**Kyoto:** sol entre nuvens, 8–18 °C, chuva **10% de manhã** e 20% à tarde (tenki.jp, véspera). **Tóquio à noite:** ~20 °C de máxima e ~9 °C à noite, chuva 0–40% conforme o modelo — levem o guarda-chuva dobrável para o Rikugien, mas o plano de chuva não deve ser necessário. Casaco leve para as 7h30 no Kiyomizu (~8 °C).',
+      },
+      {
         label: 'Antes de sair',
         tone: 'warn',
         text: 'As malas grandes vão pelo takuhaibin do hotel de Kyoto para o de Tóquio — o ideal é tê-las deixado na recepção **na manhã do dia 30**, antes de Nara, para chegarem hoje junto com vocês; despachadas hoje cedo, chegam só amanhã. **Em cada volume, escrever "Priscila Werneck" e "check-in 1/12"**: é a regra do Sotetsu para aceitar bagagem enviada antes. **As malas de mão ficam na recepção do hotel** no check-out, às 7h: o Keihan do Tōfuku-ji volta direto a Sanjō, a 7 min do hotel, e de lá é um táxi de 15 min até a estação. A manhã inteira é feita sem peso.',
