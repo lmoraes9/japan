@@ -154,14 +154,8 @@ export const PONTOS: Record<string, PontoDetalhe[]> = {
     { name: "Tengyokudō", jp: "吉野本葛 天極堂 奈良本店", query: "天極堂 奈良本店", note: "Kuzu-udon e kuzu-kiri. Fecha às terças." },
     { name: "Nakatanidō", jp: "中谷堂", query: "中谷堂 奈良 三条通", note: "O mochi batido na rua, várias vezes por hora." },
   ],
-  "d01-sanjusangendo": [
-    { name: "As 1.001 Kannon", jp: "千体千手観音立像", query: "三十三間堂 千体千手観音立像", note: "Os 120 m de fileiras douradas. Procurem um rosto conhecido." },
-    { name: "A Kannon central", jp: "中尊 千手観音坐像", query: "三十三間堂 中尊 千手観音坐像", note: "A grande Kannon sentada no meio do salão." },
-    { name: "As 28 divindades guardiãs", jp: "二十八部衆", query: "三十三間堂 二十八部衆", note: "Na frente das Kannon, com o realismo de tirar o fôlego." },
-    { name: "A varanda oeste do tōshiya", jp: "通し矢 西縁", query: "三十三間堂 通し矢", note: "Do lado de fora: os 120 m sob o beiral onde se atirava por 24 horas." },
-  ],
   "d01-almoco": [
-    { name: "Isetan, o depachika", jp: "ジェイアール京都伊勢丹 地下", query: "ジェイアール京都伊勢丹", note: "B1/B2: um ekiben para o trem, se preferirem comer a bordo." },
+    { name: "Isetan, o depachika", jp: "ジェイアール京都伊勢丹 地下", query: "ジェイアール京都伊勢丹", note: "B1/B2: o ekiben, que é o almoço de hoje, a bordo." },
     { name: "Kyoto Ramen Kōji", jp: "京都拉麺小路", query: "京都拉麺小路", note: "10º andar: nove casas de nove regiões." },
     { name: "Sushi no Musashi Hachijō", jp: "寿しのむさし 京都駅八条口店", query: "寿しのむさし 京都駅八条口店", note: "Na Asty Road, a 2 min das catracas do Shinkansen." },
     { name: "Omiyage na Asty Road", jp: "アスティロード", query: "アスティロード 京都駅", note: "O Black Thunder de matcha (e o Okoicha)." },

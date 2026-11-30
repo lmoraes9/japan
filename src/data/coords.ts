@@ -91,8 +91,6 @@ export const COORDS: Record<string, { lat: number; lng: number }> = {
   'd30-todaiji': { lat: 34.689, lng: 135.8398 },
   'd30-nigatsudo': { lat: 34.6893, lng: 135.8443 },
   'd30-kasuga-taisha': { lat: 34.6813, lng: 135.8484 },
-  'd01-tofukuji': { lat: 34.9764, lng: 135.774 },
-  'd01-sanjusangendo': { lat: 34.988, lng: 135.7715 },
   'd01-checkin-compras': { lat: 35.6719, lng: 139.7677 }, // Sotetsu Fresa Inn Ginza 3-chōme
   'd01-rikugien': { lat: 35.7324, lng: 139.7484 }, // Rikugien, portão principal (正門), Hongō-dōri
   'd01-gachapon-ikebukuro': { lat: 35.729, lng: 139.719 }, // Sunshine City World Import Mart
@@ -112,3 +110,4 @@ export const COORDS: Record<string, { lat: number; lng: number }> = {
   'd03-nakiryu': { lat: 35.7287, lng: 139.7304 },
   'd03-haneda': { lat: 35.5449, lng: 139.7678 }, // Terminal 3 (internacional)
 };
+

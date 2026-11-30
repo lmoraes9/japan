@@ -53,7 +53,7 @@ export function effectiveRate(s: {
 }): { rate: number; source: 'manual' | 'api' | 'fallback' } {
   if (s.rateOverride) return { rate: s.rateOverride, source: 'manual' };
   if (s.cachedRate) return { rate: s.cachedRate.rate, source: 'api' };
-  return { rate: 0.0354, source: 'fallback' };
+  return { rate: 0.0349, source: 'fallback' };
 }
 
 export function jpyToBrl(
@@ -65,6 +65,10 @@ export function jpyToBrl(
 
 export const fmtJpy = (v: number) =>
   '¥' + Math.round(v).toLocaleString('pt-BR');
+
+/** quantos ienes vale R$ 1, com uma casa: "¥28,7" */
+export const fmtIenesPorReal = (rate: number) =>
+  '¥' + (1 / rate).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export const fmtBrl = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

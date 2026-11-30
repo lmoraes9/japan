@@ -122,7 +122,7 @@ export const START: Record<string, Leg[]> = {
     walk(6, 'a Kintetsu fica **no 2º andar**, do lado Hachijō (sul), logo abaixo do Shinkansen — subam e atravessem a estação pela passagem livre do 2º andar (南北自由通路), seguindo a placa 近鉄線. Plataformas 1 a 4, e as máquinas de assento reservado (特急券) ficam ao lado da catraca'),
   ],
   'd2026-12-01': [
-    { mode: 'taxi', board: 'na porta do hotel, às 07:15 (check-out feito, malas de mão na recepção)', alight: 'Kiyomizu-dera (清水寺)', minutes: 12, cost: '~¥1.500', note: 'o táxi sobe a Gojōzaka até o estacionamento do templo' },
+    { mode: 'taxi', board: 'na porta do hotel, às 07:15 (malas de mão no quarto: o check-out é até as 10h)', alight: 'Kiyomizu-dera (清水寺)', minutes: 12, cost: '~¥1.500', note: 'o táxi sobe a Gojōzaka até o estacionamento do templo' },
     walk(5, 'subindo a **Kiyomizu-zaka (清水坂)** até o portão vermelho **Niōmon**'),
   ],
   'd2026-12-02': [
@@ -836,28 +836,10 @@ export const LEGS: Record<string, Leg[]> = {
     walk(6, 'descendo a Kawaramachi para o sul até o hotel, logo abaixo da Sanjō'),
   ],
 
-  // ── 1 dez · Tōfuku-ji e o Shinkansen ───────────────────────────────
+  // ── 1 dez · Kiyomizu e o Shinkansen ────────────────────────────────────
   'd01-kiyomizu': [walk(5, 'de volta pelo portão Niōmon e descendo a **Kiyomizu-zaka**; ~150 m abaixo, a escadaria de pedra **à direita** é a **Sannenzaka (三年坂 / 産寧坂)**')],
   'd01-ladeiras': [
-    { mode: 'taxi', board: 'Higashiōji-dōri, no pé da Yasaka-dōri', alight: 'Sanjūsangen-dō (三十三間堂)', minutes: 8, cost: '~¥1.000', note: 'a pé são ~25 min para o sul pela Higashiōji' },
-  ],
-  'd01-tofukuji': [
-    walk(10, 'de volta à estação **Keihan Tōfukuji (東福寺)**'),
-    {
-      mode: 'train', line: 'Keihan Main Line (qualquer trem que pare)', board: 'Tōfukuji (東福寺)', boardPoint: '東福寺駅',
-      direction: '三条・出町柳方面 (Sanjō/Demachiyanagi)', alight: 'Sanjō (三条), 4ª parada', alightPoint: '三条駅 京阪', minutes: 10, cost: '¥220',
-      steps: ['Plataforma **三条・出町柳方面** (para o norte).', 'Contem: Shichijō, Kiyomizu-Gojō, Gion-Shijō e **三条 Sanjō**, a 4ª.'],
-    },
-    walk(8, 'atravessando a ponte Sanjō para o oeste e descendo a Kawaramachi até o hotel'),
-  ],
-  'd01-sanjusangendo': [
-    walk(8, 'saindo do portão sul, para o **oeste** pela **Shichijō-dōri (七条通)** até a ponte sobre o rio Kamo: a estação **Keihan Shichijō (七条)** fica embaixo, antes da ponte'),
-    {
-      mode: 'train', line: 'Keihan Main Line — 普通 (local)', board: 'Shichijō (七条)', boardPoint: '七条駅 京阪',
-      direction: '淀屋橋方面 (Yodoyabashi)', alight: 'Tōfukuji (東福寺), 1ª parada', alightPoint: '東福寺駅', minutes: 3, cost: '¥220',
-      steps: ['Plataforma **淀屋橋方面** (para o sul). Peguem o **普通 (local)**: o 特急 passa direto.', '**1 parada**: 東福寺 Tōfukuji.'],
-    },
-    walk(10, 'saindo da estação, para o **sudeste** seguindo as placas 東福寺; a ponte Tsūten-kyō fica dentro do templo'),
+    walk(28, 'de volta ao hotel por Gion, ~2 km no plano: no fim da Yasaka-dōri, **à direita (norte) pela Higashiōji-dōri** ~700 m até o portão laranja do **Yasaka-jinja**; ali, **à esquerda (oeste) pela Shijō-dōri**, a rua das lojas de Gion, atravessando a **ponte Shijō** sobre o rio Kamo; no cruzamento seguinte, a **Kawaramachi**, **à direita (norte)** ~400 m até o hotel, logo abaixo da Sanjō. Com pressa, táxi na Higashiōji: ~10 min, ~¥1.200'),
   ],
   'd01-malas': [
     { mode: 'taxi', board: 'na porta do hotel, com as malas', alight: 'Estação de Kyoto, lado Hachijō (八条口)', minutes: 15, cost: '~¥1.500', note: 'peçam 八条口 (Hachijō-guchi): é o lado do Shinkansen' },
@@ -870,7 +852,7 @@ export const LEGS: Record<string, Leg[]> = {
       note: 'Fuji do lado ESQUERDO nesse sentido, que é a janela **E** (A–C ficam sempre do lado do mar). Aparece uns 40 min antes de chegar',
       steps: [
         'Pela catraca do Shinkansen, sigam a placa **東京方面 (Tokyo)**: são as plataformas **11 e 12**, no 3º andar. As 13 e 14 vão para Shin-Osaka/Hakata.',
-        'No painel, achem **のぞみ** com o número do bilhete e a hora **13:20**. Esperem na marca do chão com o número do **carro (号車)** do bilhete.',
+        'No painel, achem **のぞみ** com o número e a hora do bilhete. Esperem na marca do chão com o número do **carro (号車)** do bilhete.',
         'Para o Fuji, o assento é **D ou E** (o E é a janela). As fileiras A–C ficam do lado do mar.',
         'Em Tóquio, fim da linha: sigam as placas **丸ノ内線 Marunouchi Line** (círculo **vermelho M**). O metrô fica do outro lado, no lado Marunouchi — uns 10 minutos andando com as malas.',
       ],
@@ -885,7 +867,7 @@ export const LEGS: Record<string, Leg[]> = {
         'Sigam a placa amarela **A13**: a saída do hotel, a 3 minutos.',
       ],
     },
-    walk(5, 'check-in; as malas do takuhaibin chegam hoje ou amanhã'),
+    walk(5, 'deixar as malas de mão na recepção (o check-in é a partir das 15h); as do takuhaibin chegam hoje ou amanhã'),
   ],
   'd01-checkin-compras': [
     walk(3, 'de volta à saída A13 da Ginza'),
