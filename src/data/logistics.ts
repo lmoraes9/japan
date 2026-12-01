@@ -63,11 +63,11 @@ export const FLIGHT_NOTES: InfoBlock[] = [
     label: 'A conexão de Dallas é o ponto frágil',
     tone: 'warn',
     paragraphs: [
-      '**2h15 em DFW**, chegando às 17:05 no pico. Vocês vão ter que passar imigração dos EUA como estrangeiros, pegar a mala, passar alfândega, redespachar e refazer o raio-X — tudo isso antes de embarcar às 19:20. É legal (fica acima do tempo mínimo de conexão), mas é apertado de verdade.',
+      '**2h15 em DFW**, chegando às 17:05 no pico. Vocês passam a imigração dos EUA como estrangeiros, a alfândega e o raio-X de novo antes de embarcar às 19:20. **As malas despachadas não precisam ser retiradas**: a JAL informa que, em conexão no mesmo dia para um voo internacional da American em DFW, a bagagem segue direto (a alfândega só confere documentos). É legal (fica acima do tempo mínimo de conexão), mas é apertado de verdade.',
     ],
     bullets: [
       'Peçam assentos na **frente da cabine** no voo de Tóquio. Sair 10 minutos antes vale muito na fila da imigração.',
-      'Confirmem se as malas vão **etiquetadas até GRU** — mesmo assim vocês precisam retirá-las em DFW e recolocar na esteira de reconexão.',
+      'No check-in em Haneda, confirmem que as malas vão **etiquetadas até GRU** — é isso que dispensa pegá-las em DFW. Se a etiqueta vier só até DFW, aí sim é preciso retirar e redespachar. Em caso de dúvida em Dallas, perguntem a um funcionário antes de sair da área das esteiras.',
       'Chegada e saída são as duas no **Terminal D**, o internacional da American em Dallas: a reconexão é no mesmo prédio. Se o portão de saída mudar para outro terminal, o **Skylink** (trem interno, depois da segurança) leva em poucos minutos. Confirmem no app da American na véspera.',
       'Se o voo de Haneda atrasar mais de 40 minutos, procurem o balcão de conexões ainda no avião/na chegada.',
     ],

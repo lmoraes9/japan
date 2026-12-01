@@ -37,7 +37,7 @@ export const RESERVA_SEEDS: ReservaSeed[] = [
     date: '2026-12-03',
     time: '20:25 → 17:05 (mesmo dia, fuso)',
     code: 'C7RR2K',
-    notes: 'Operado pela American · Haneda Terminal 3, check-in no balcão da American (não da JAL), a letra está no painel · 11h40 · chega em DFW no Terminal D · conexão de 2h15 com imigração dos EUA, mala e redespacho · 2 malas por pessoa · portão no app da American',
+    notes: 'Operado pela American · Haneda Terminal 3, check-in no balcão da American (não da JAL), a letra está no painel · 11h40 · chega em DFW no Terminal D · conexão de 2h15 com imigração dos EUA (malas etiquetadas até GRU seguem direto, sem retirar) · 2 malas por pessoa · portão no app da American',
     done: true,
   },
   {
