@@ -192,9 +192,9 @@ export const TRIP_EVENTS: TripEvent[] = [
   {
     id: 'shink-tokyo',
     label: 'Shinkansen Kyoto → Tóquio',
-    at: '2026-12-01T10:50:00+09:00',
+    at: '2026-12-01T11:30:00+09:00',
     kind: 'train',
-    detail: 'Nozomi sem reserva, qualquer um das 10:40–11:00 · 2h15 · Fuji do lado esquerdo',
+    detail: 'Nozomi 250 · carro 15, assento 15-D · chega 13:45',
   },
   {
     id: 'haneda-deadline',

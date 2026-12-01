@@ -170,7 +170,7 @@ export const RESERVA_SEEDS: ReservaSeed[] = [
     kind: 'trem',
     title: 'Nozomi Kyoto → Tóquio',
     date: '2026-12-01',
-    time: '~10:50 · 2h15 · NÃO reservado',
+    time: '11:30 → 13:45 · Nozomi 250 · carro 15, 15-D',
     notes: 'Comprar na máquina da estação de Kyoto na hora (assento livre serve) ou pelo Smart EX. Fuji do lado esquerdo: assento E',
   },
 
