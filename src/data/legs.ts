@@ -1084,7 +1084,7 @@ export const LEGS: Record<string, Leg[]> = {
     },
     walk(5, 'a catraca da Keikyu dá no **saguão de chegadas, 2º andar**: escada rolante para o **3º, partidas**. O voo é operado pela **American** — procurem o balcão dela no painel, não o da JAL'),
   ],
-  'd03-haneda': [walk(10, 'check-in, despacho das malas, tax-free na alfândega se pedirem, imigração; a Royce\' é depois da imigração')],
+  'd03-haneda': [walk(10, 'primeiro o quiosque do tax-free (passaporte; verde libera, vermelho leva as compras à alfândega), depois check-in e despacho, imigração; a Royce\' é depois da imigração')],
   'd03-duty-free': [walk(10, 'até o portão indicado no cartão de embarque; os portões 140+ ficam longe, contem 15 min')],
   'd03-voo': [{ mode: 'plane', line: 'JL7014 · American', board: 'Haneda T3', alight: 'Dallas, depois Guarulhos', minutes: 720, note: 'conexão de 2h15 em Dallas: imigração americana, alfândega e segurança de novo; as malas etiquetadas até GRU seguem direto, sem retirar' }],
 
