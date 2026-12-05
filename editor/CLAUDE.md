@@ -171,6 +171,13 @@ de zoom, timelapses e legenda com horário ("cortes grosseiros").
 ), `subtitulo`, `fim`,
 `trilha`/`trilhaDe`. Material: `entrada/natal` (24/12) e `entrada/natal18` (lembrancinhas de 18/12).
 
+`src/gacha/Gacha.tsx` (composição `Gacha`): ranking dos gachapons da viagem, do mais normal ao mais
+esquisito. Foto da máquina em tela cheia, cápsula com a posição, legenda (nome + nota) e o
+"esquisitômetro" no topo. Renderiza com o mesmo script (`"composicao": "Gacha"` no plano):
+`npm run natal -- trabalho/gacha.json` → `saida/gacha.mp4`. As fotos vieram do Google Fotos (Shift+D ou
+menu Download no Chrome; é preciso liberar "downloads automáticos" do site) para `entrada/gacha`, e
+viram JPG 1920 em `trabalho/gacha/jpg` (HEIC pelo `pillow-heif`).
+
 Fotos antigas do iCloud da Pri: a pasta tem ~95 mil arquivos, quase todos só na nuvem. A data de
 criação do arquivo é a da foto (não precisa baixar para filtrar por dia); nunca rode exiftool na
 pasta inteira, cada leitura vira download e a Apple passa a limitar (HTTP 429/503 no log em

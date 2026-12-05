@@ -3,6 +3,9 @@
  *
  *   npm run natal -- trabalho/natal.json            → saida/natal.mp4
  *   npm run natal -- trabalho/natal.json --previa   → saida/natal-previa.jpg (um quadro por cena)
+ *
+ * Serve para qualquer edit avulso: "composicao" no plano escolhe a composição (padrão Natal; Gacha
+ * para o ranking dos gachapons). Todo campo "arquivo" e a "trilha" do plano vão para o public.
  */
 import { copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -15,11 +18,21 @@ const args = process.argv.slice(2);
 const arquivo = args.find((a) => !a.startsWith('--')) ?? 'trabalho/natal.json';
 const previa = args.includes('--previa');
 const nome = basename(arquivo, '.json'); // natal.json → saida/natal.mp4, natal-longo.json → saida/natal-longo.mp4
-const plano = JSON.parse(readFileSync(arquivo, 'utf8')) as PlanoNatal;
+const plano = JSON.parse(readFileSync(arquivo, 'utf8')) as PlanoNatal & { composicao?: string; abertura?: { q: number } };
+const usados = new Set<string>();
+const coleta = (o: unknown): void => {
+  if (Array.isArray(o)) o.forEach(coleta);
+  else if (o && typeof o === 'object')
+    for (const [k, v] of Object.entries(o)) {
+      if ((k === 'arquivo' || k === 'trilha') && typeof v === 'string') usados.add(v);
+      else coleta(v);
+    }
+};
+coleta(plano);
 
 const publico = resolve(`trabalho/publico-${nome}${previa ? '-previa' : ''}`);
 rmSync(publico, { recursive: true, force: true });
-for (const u of new Set([...plano.itens.flatMap((i) => [i.arquivo, ...(i.abaixo ? [i.abaixo.arquivo] : [])]), ...(plano.trilha ? [plano.trilha] : [])])) {
+for (const u of usados) {
   if (!existsSync(u)) throw new Error(`não existe: ${u}`);
   const d = join(publico, u);
   mkdirSync(dirname(d), { recursive: true });
@@ -32,13 +45,14 @@ for (const u of new Set([...plano.itens.flatMap((i) => [i.arquivo, ...(i.abaixo 
 
 const serveUrl = await bundle({ entryPoint: resolve('src/index.ts'), publicDir: publico });
 const inputProps = plano as unknown as Record<string, unknown>;
-const composition = await selectComposition({ serveUrl, id: 'Natal', inputProps, browserExecutable: navegador });
+const composition = await selectComposition({ serveUrl, id: plano.composicao ?? 'Natal', inputProps, browserExecutable: navegador });
 mkdirSync('saida', { recursive: true });
 
 if (previa) {
   // um quadro de cada cena, já com o texto inteiro na tela
   const marcos: number[] = [];
-  let t = 0;
+  let t = plano.abertura?.q ?? 0;
+  if (t) marcos.push(Math.min(t - 1, 24));
   for (const i of plano.itens) {
     marcos.push(t + Math.min(i.q - 1, 24));
     t += i.q;
