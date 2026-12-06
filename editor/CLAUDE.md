@@ -177,6 +177,11 @@ esquisito. Foto da máquina em tela cheia, cápsula com a posição, legenda (no
 `npm run natal -- trabalho/gacha.json` → `saida/gacha.mp4`. As fotos vieram do Google Fotos (Shift+D ou
 menu Download no Chrome; é preciso liberar "downloads automáticos" do site) para `entrada/gacha`, e
 viram JPG 1920 em `trabalho/gacha/jpg` (HEIC pelo `pillow-heif`).
+Perto do fim vira o meme do Sr. Incrível: cada item tem `e` (0 a 1) e a cena fica preto e branco,
+escura, granulada, tremendo e deformada (a legenda só treme, para continuar legível). A trilha que
+estraga junto sai de `python scripts/gacha-trilha.py trabalho/gacha.json <musica.mp3> <inicio>`
+(mais grave, abafada, eco, bits, tremido; o último trecho desacelera) e o plano passa a usar o wav.
+Versão aprovada: Il Vento d'Oro, sem os 4 primeiros (normais demais) e sem o Toyota.
 
 Fotos antigas do iCloud da Pri: a pasta tem ~95 mil arquivos, quase todos só na nuvem. A data de
 criação do arquivo é a da foto (não precisa baixar para filtrar por dia); nunca rode exiftool na

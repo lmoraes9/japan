@@ -1,7 +1,9 @@
 /**
  * Edit avulso: ranking dos gachapons da viagem, do mais normal ao mais esquisito.
  * Foto da máquina em tela cheia, cápsula com a posição no canto, legenda embaixo
- * (o que é + uma linha de comentário) e o "esquisitômetro" enchendo no topo.
+ * (o que é + uma linha de comentário) e o "esquisitômetro" enchendo no topo. Perto do fim tudo
+ * vai ficando "zoado" como no meme do Sr. Incrível: preto e branco, escuro, granulado, tremendo e
+ * deformado (`e` de 0 a 1 em cada item; a trilha distorcida sai pronta de scripts/gacha-trilha.py).
  *
  *   npm run natal -- trabalho/gacha.json [--previa]   (o plano diz "composicao": "Gacha")
  */
@@ -9,6 +11,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, Series, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import '@fontsource/zen-maru-gothic/700.css';
 import '@fontsource/zen-maru-gothic/900.css';
+import '@fontsource/shippori-mincho/800.css';
 
 export const FPS_GACHA = 30;
 
@@ -20,6 +23,8 @@ export type ItemGacha = {
   pos: number;
   nome: string;
   nota?: string;
+  /** quanto a cena está "zoada" (0 normal, 1 o fundo do poço do meme) */
+  e?: number;
 };
 export type PlanoGacha = {
   titulo: string;
@@ -100,7 +105,62 @@ const Medidor: React.FC<{ nivel: number; antes: number }> = ({ nivel, antes }) =
   );
 };
 
-const Legenda: React.FC<{ nome: string; nota?: string; top: boolean }> = ({ nome, nota, top }) => {
+/** número pseudoaleatório estável por quadro */
+const ruido = (k: number) => {
+  const x = Math.sin(k * 12.9898 + 4.1414) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/** meme do Sr. Incrível: quanto maior `e`, mais preto e branco, escuro, granulado, tremido e deformado */
+const Zoado: React.FC<{ e: number; q: number; id: string; children: React.ReactNode; legenda?: React.ReactNode }> = ({ e, q, id, children, legenda }) => {
+  const f = useCurrentFrame();
+  if (e <= 0)
+    return (
+      <>
+        {children}
+        {legenda}
+      </>
+    );
+  const t = Math.floor(f / 2);
+  const e2 = e * e;
+  const amp = 26 * e2;
+  const dx = (ruido(t) - 0.5) * amp;
+  const dy = (ruido(t + 99) - 0.5) * amp;
+  const rot = (ruido(t + 7) - 0.5) * 2 * e2;
+  const zoom = 1 + (0.02 + 0.22 * e2) * interpolate(f, [0, q], [0, 1], clamp);
+  const pisca = e > 0.5 && ruido(f + 3) < 0.1 * e ? 0.55 : 1;
+  const deforma = 46 * e2 * e;
+  const filtro = [
+    `grayscale(${Math.min(1, e * 1.3)})`,
+    `contrast(${1 + 0.9 * e})`,
+    `brightness(${(1 - 0.42 * e) * pisca})`,
+    deforma > 1 ? `url(#${id})` : '',
+  ].join(' ');
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
+      <svg width={0} height={0} style={{ position: 'absolute' }}>
+        <filter id={id} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves={2} seed={t % 97} />
+          <feDisplacementMap in="SourceGraphic" scale={deforma} xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <AbsoluteFill style={{ filter: filtro, transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${zoom})` }}>{children}</AbsoluteFill>
+      {/* grão de filme velho */}
+      <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.55 * e, mixBlendMode: 'overlay' }}>
+        <filter id={`${id}-g`}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 113} />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter={`url(#${id}-g)`} />
+      </svg>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${62 - 32 * e}%, rgba(0,0,0,${0.35 + 0.6 * e}) 100%)` }} />
+      {/* a legenda treme e perde a cor, mas não deforma: precisa dar para ler */}
+      <AbsoluteFill style={{ filter: `grayscale(${Math.min(1, e * 1.3)}) brightness(${pisca})`, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) rotate(${rot}deg)` }}>{legenda}</AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+const Legenda: React.FC<{ nome: string; nota?: string; top: boolean; sombrio: boolean }> = ({ nome, nota, top, sombrio }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - 3, fps, config: { damping: 14, stiffness: 140 } });
@@ -120,16 +180,16 @@ const Legenda: React.FC<{ nome: string; nota?: string; top: boolean }> = ({ nome
     >
       <div
         style={{
-          background: top ? AMARELO : '#fff',
-          color: TINTA,
-          fontFamily: FONTE,
-          fontWeight: 900,
-          fontSize: 62,
+          background: sombrio ? '#0b0b0b' : top ? AMARELO : '#fff',
+          color: sombrio ? '#f2f2f2' : TINTA,
+          fontFamily: sombrio ? '"Shippori Mincho", serif' : FONTE,
+          fontWeight: sombrio ? 800 : 900,
+          fontSize: sombrio ? 66 : 62,
           lineHeight: 1.12,
           padding: '18px 30px',
           borderRadius: 26,
-          border: `6px solid ${TINTA}`,
-          boxShadow: `10px 10px 0 ${TINTA}`,
+          border: `6px solid ${sombrio ? '#f2f2f2' : TINTA}`,
+          boxShadow: `10px 10px 0 ${sombrio ? '#000' : TINTA}`,
         }}
       >
         {nome}
@@ -140,7 +200,7 @@ const Legenda: React.FC<{ nome: string; nota?: string; top: boolean }> = ({ nome
             marginTop: 26,
             background: TINTA,
             color: '#fff',
-            fontFamily: FONTE,
+            fontFamily: sombrio ? '"Shippori Mincho", serif' : FONTE,
             fontWeight: 700,
             fontSize: 42,
             lineHeight: 1.25,
@@ -208,6 +268,12 @@ const Abertura: React.FC<{ titulo: string; subtitulo?: string; arquivo: string; 
   );
 };
 
+/** fim: apaga para o preto */
+const Escurece: React.FC<{ q: number }> = ({ q }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ background: '#000', opacity: interpolate(f, [q - 24, q - 4], [0, 1], clamp) }} />;
+};
+
 export const Gacha: React.FC<PlanoGacha> = (p) => {
   const n = duracaoGacha(p);
   const total = p.itens.length ? Math.max(...p.itens.map((i) => i.pos)) : 1;
@@ -220,11 +286,18 @@ export const Gacha: React.FC<PlanoGacha> = (p) => {
         </Series.Sequence>
         {p.itens.map((it, k) => (
           <Series.Sequence key={k} durationInFrames={it.q}>
-            <Foto arquivo={it.arquivo} q={it.q} />
-            <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.6) 100%)' }} />
-            <Medidor nivel={nivel(it.pos)} antes={k ? nivel(p.itens[k - 1].pos) : 0} />
-            <Capsula pos={it.pos} />
-            <Legenda nome={it.nome} nota={it.nota} top={it.pos <= 3} />
+            <Zoado
+              e={it.e ?? 0}
+              q={it.q}
+              id={`zoado-${k}`}
+              legenda={<Legenda nome={it.nome} nota={it.nota} top={it.pos <= 3} sombrio={(it.e ?? 0) >= 0.6} />}
+            >
+              <Foto arquivo={it.arquivo} q={it.q} />
+              <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.6) 100%)' }} />
+              <Medidor nivel={nivel(it.pos)} antes={k ? nivel(p.itens[k - 1].pos) : 0} />
+              <Capsula pos={it.pos} />
+            </Zoado>
+            {k === p.itens.length - 1 && <Escurece q={it.q} />}
           </Series.Sequence>
         ))}
       </Series>
