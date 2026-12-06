@@ -182,7 +182,7 @@ escura, granulada, tremendo e deformada (a legenda só treme, para continuar leg
 estraga junto sai de `python scripts/gacha-trilha.py trabalho/gacha.json <musica.mp3> <inicio>`
 (mais grave, abafada, eco, bits, tremido; o último trecho desacelera) e o plano passa a usar o wav.
 Versão atual: Il Vento d'Oro, sem os 4 primeiros (normais demais) e sem o Toyota. O efeito só começa
-no #7 (`e = (8 - pos) / 7`) e é suave: a Pri pediu que desse para entender o item até o #1.
+no #7 (`e = (8 - pos) / 7`) e é suave: pedido para dar para entender o item até o #1.
 
 Fotos antigas do iCloud da Pri: a pasta tem ~95 mil arquivos, quase todos só na nuvem. A data de
 criação do arquivo é a da foto (não precisa baixar para filtrar por dia); nunca rode exiftool na
