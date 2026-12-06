@@ -121,41 +121,41 @@ const Zoado: React.FC<{ e: number; q: number; id: string; children: React.ReactN
         {legenda}
       </>
     );
-  const t = Math.floor(f / 2);
+  const t = Math.floor(f / 4);
   const e2 = e * e;
-  const amp = 26 * e2;
+  const amp = 7 * e2;
   const dx = (ruido(t) - 0.5) * amp;
   const dy = (ruido(t + 99) - 0.5) * amp;
-  const rot = (ruido(t + 7) - 0.5) * 2 * e2;
-  const zoom = 1 + (0.02 + 0.22 * e2) * interpolate(f, [0, q], [0, 1], clamp);
-  const pisca = e > 0.5 && ruido(f + 3) < 0.1 * e ? 0.55 : 1;
-  const deforma = 46 * e2 * e;
+  const rot = (ruido(t + 7) - 0.5) * 0.6 * e2;
+  const zoom = 1 + (0.02 + 0.12 * e2) * interpolate(f, [0, q], [0, 1], clamp);
+  const pisca = e > 0.5 && ruido(f + 3) < 0.06 * e ? 0.7 : 1;
+  const deforma = 12 * e2 * e;
   const filtro = [
     `grayscale(${Math.min(1, e * 1.3)})`,
     `contrast(${1 + 0.9 * e})`,
-    `brightness(${(1 - 0.42 * e) * pisca})`,
+    `brightness(${(1 - 0.3 * e) * pisca})`,
     deforma > 1 ? `url(#${id})` : '',
   ].join(' ');
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
       <svg width={0} height={0} style={{ position: 'absolute' }}>
         <filter id={id} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves={2} seed={t % 97} />
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.022" numOctaves={2} seed={Math.floor(f / 8) % 97} />
           <feDisplacementMap in="SourceGraphic" scale={deforma} xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
       <AbsoluteFill style={{ filter: filtro, transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${zoom})` }}>{children}</AbsoluteFill>
       {/* grão de filme velho */}
-      <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.55 * e, mixBlendMode: 'overlay' }}>
+      <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.4 * e, mixBlendMode: 'overlay' }}>
         <filter id={`${id}-g`}>
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 113} />
           <feColorMatrix type="saturate" values="0" />
         </filter>
         <rect width="100%" height="100%" filter={`url(#${id}-g)`} />
       </svg>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${62 - 32 * e}%, rgba(0,0,0,${0.35 + 0.6 * e}) 100%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${62 - 32 * e}%, rgba(0,0,0,${0.3 + 0.45 * e}) 100%)` }} />
       {/* a legenda treme e perde a cor, mas não deforma: precisa dar para ler */}
-      <AbsoluteFill style={{ filter: `grayscale(${Math.min(1, e * 1.3)}) brightness(${pisca})`, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) rotate(${rot}deg)` }}>{legenda}</AbsoluteFill>
+      <AbsoluteFill style={{ filter: `grayscale(${Math.min(1, e * 1.3)}) brightness(${pisca})`, transform: `translate(${dx * 0.3}px, ${dy * 0.3}px)` }}>{legenda}</AbsoluteFill>
     </AbsoluteFill>
   );
 };
